@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syllabus Calendar Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <div class="header-content">
+        <span class="logo">📚</span>
+        <div>
+          <h1>Syllabus Sync</h1>
+          <p class="subtitle">Add important dates to Google Calendar</p>
+        </div>
+      </div>
+      <div id="auth-status" class="auth-status hidden">
+        <span id="auth-indicator"></span>
+        <button id="btn-signout" class="btn-link">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Step 1: Parse -->
+    <section id="section-parse">
+      <div id="tab-info" class="tab-info hidden">
+        <span id="tab-type-icon"></span>
+        <span id="tab-type-label"></span>
+      </div>
+
+      <div id="error-setup" class="alert alert-error hidden">
+        <strong>Setup needed:</strong> Please add your Google Client ID to <code>manifest.json</code>.
+        See the README for instructions.
+      </div>
+
+      <div id="error-general" class="alert alert-error hidden"></div>
+      <div id="error-pdf" class="alert alert-warning hidden">
+        <strong>PDF tip:</strong> If parsing fails, the PDF may require login.
+        Try downloading it first, then open the downloaded file.
+      </div>
+
+      <button id="btn-parse" class="btn btn-primary btn-full">
+        <span class="btn-icon">🔍</span> Parse Syllabus
+      </button>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Analyzing syllabus…</span>
+      </div>
+    </section>
+
+    <!-- Step 2: Event Checklist -->
+    <section id="section-events" class="hidden">
+      <div class="events-header">
+        <span id="events-count" class="events-count"></span>
+        <div class="events-controls">
+          <button id="btn-select-all" class="btn-link">All</button>
+          <span class="divider">|</span>
+          <button id="btn-deselect-all" class="btn-link">None</button>
+          <span class="divider">|</span>
+          <button id="btn-reparse" class="btn-link">↩ Re-parse</button>
+        </div>
+      </div>
+
+      <!-- Category filter tabs -->
+      <div id="category-filters" class="category-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="exam">📝 Exams</button>
+        <button class="filter-btn" data-category="assignment">📌 Assignments</button>
+        <button class="filter-btn" data-category="fieldtrip">🚌 Field Trips</button>
+        <button class="filter-btn" data-category="lab">🔬 Labs</button>
+      </div>
+
+      <div id="events-list" class="events-list"></div>
+
+      <div class="add-footer">
+        <button id="btn-add" class="btn btn-success btn-full">
+          <span class="btn-icon">📅</span>
+          <span id="btn-add-label">Add Selected to Google Calendar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: Results -->
+    <section id="section-results" class="hidden">
+      <div class="results-header">
+        <h2>Done!</h2>
+        <div id="results-summary"></div>
+      </div>
+      <div id="results-list" class="results-list"></div>
+      <div class="results-footer">
+        <a href="https://calendar.google.com" target="_blank" class="btn btn-primary btn-full">
+          Open Google Calendar ↗
+        </a>
+        <button id="btn-back" class="btn btn-secondary btn-full" style="margin-top:8px;">
+          ← Back to events
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="dateParser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
