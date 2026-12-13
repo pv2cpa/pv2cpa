@@ -1,6 +1,6 @@
 # Hi, I’m Josh
 
-I study accounting and management information systems at Temple University, where I co-lead our Beta Alpha Psi chapter. I’m working toward the CPA and learning software development by building tools I’d actually use.
+I’m working toward the CPA and learning software development by building tools I’d actually use.
 
 ## What I’m working on
 
